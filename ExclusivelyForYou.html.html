@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="widht=device-width, initial-scale=1.0">
+        <title>Exclusively For You</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif
+            }
+            body{
+                background: #fff0f7;
+                color: #ff4da6;
+            }
+            header{
+                background: linear-gradient(90deg, #ff4da6, #ff99cc);
+                color: white;
+                padding: 40px;
+                text-align: center;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+            }
+            header h1{
+                font-family: 'Playfair Display', serif;
+                font-size: 48px;
+            }
+            nav{
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                background: #ff80bf;
+                padding: 15px;
+            }
+            nav a{
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 18px;
+            }
+            nav a:hover{
+                color: #ffe6f2;
+            }
+            .hero{
+                position: relative;
+                height: 90vh;
+                background: url('https://images.unplash.com/photo-1556228720-195a672e8a03') center/cover
+            }
+            .hero::after{
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, .4);
+            }
+            .hero-text{
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                color: white;
+                width: 90%;
+                z-index: 2;
+            }
+            .hero-text h2{
+                font-size: 50px;
+                font-family: 'Playfair Display',serif;
+                margin-bottom: 20px;
+            }
+            .hero-text p{
+                font-size: 20px;
+                color: #ffffff;
+            }
+            .btn{
+                background: #ff2f92;
+                color: white;
+                padding: 15px 30px;
+                border: none;
+                border-radius: 40px;
+                font-size: 18px;
+                margin-top: 20px;
+                cursor: pointer;
+            }
+            .btn:hover{
+                background: #e60073;
+            }
+            section{
+                padding: 80px 10%;
+            }
+            .services{
+                background: #ffffff;
+                text-align: center;
+            }
+            .cards{
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+                gap: 30px;
+                margin-top: 40px;
+            }
+            .card{
+                background: #ffffff;
+                padding: 25px;
+                border-radius: 25px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+                text-align: center;
+                border: 2px solid #ffd6ea;
+            }
+            .card img{
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 20px;
+                margin-bottom: 15px;
+            }
+            .card h3{
+                font-size: 22px;
+                color: #ff2f92;
+                margin-bottom: 10px;
+                font-weight: 600;
+            }
+            .card p{
+                font-size: 16px;
+                color: #ff99cc;
+                line-height: 1.6;
+            }
+            .gallery img{
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 20px;
+            }
+            .gallery{
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+                gap: 20px;
+            }
+            footer{
+                background: #ff4da6;
+                color: white;
+                text-align: center;
+                padding: 30px;
+            }
+            .whatsapp{
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #25D366;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 50px;
+                text-decoration: none;
+                font-weight: bold;
+            }
+            .modal{
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, .6);
+                justify-content: center;
+                align-items: center;
+            }
+            .modal-content{
+                background: white;
+                padding: 40px;
+                border-radius: 20px;
+                text-align: center;
+                max-width: 450px;
+            }
+            .close{
+                float: right;
+                font-size: 25px;
+                cursor: pointer;
+                color: #ff2f92;
+            }
+            .h2{
+                font-family: 'Playfair Display', serif;
+                font-size: 40px;
+                color: #ff4da6;
+                margin-bottom: 20px;
+            }
+            .jpg{
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 20px;
+                margin-bottom: 15px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Exclusively For You</h1>
+            <p>Centro de Masajes</p>
+        </header>
+            <nav>
+                <a href="#">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#galeria">Galería</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <div class="hero">
+                <div class="hero-text">
+                    <h2>Relajate, Renuevate, Revitalizate</h2>
+                    <p>Masajes exclusivos en un ambiente cómodo</p>
+                    <button class="btn" onclick="abrirModal()">Reservar Cita</button>
+                </div>
+            </div>
+            <section id="servicios" class="services">
+                <h2 style="color: #ff2f92; font-size: 40px; text-align: center;">Servicios</h2>
+                <div class="cards">
+                    <div class="card"><img style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; margin-bottom: 15px;" src="masaje relajante.jpg"></text><h3 style="text-align: center;">Masaje Relajante</h3></div>
+                    <div class="card"><img style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; margin-bottom: 15px;" src="masaje terapeutico.jpg"><h3 style="text-align: center;">Masaje Terapeutico</h3></div> 
+                    <div class="card"><img style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; margin-bottom: 15px;" src="masaje fuerte.jpg"><h3 style="text-align: center;">Masaje Fuerte o Deportivo</h3></div>
+                    <div class="card"><img style="width: 100%; height: 250px; object-fit: cover; border-radius: 20px; margin-bottom: 15px;" src="limpieza facial.jpg"><h3 style="text-align: center;">Limpieza Facial</h3></div>
+                </div>
+            </section>
+            <section id="galeria">
+                <h2 style="color: #ff2f92; font-size: 40px; text-align: center;">Nuestro Spa</h2>
+                <div class="gallery">
+                    <img src="spa1.jpg" alt="Spa Image 1">
+                    <img src="spa2.jpg" alt="Spa Image 2">
+                    <img src="spa3.jpg" alt="Spa Image 3">
+                    <img src="spa4.jpg" alt="Spa Image 4">
+            </section>
+            <section id="Contacto" style="text-align: center; padding: 40px;">
+                <h2 style="color: #ff2f92; font-size: 40px;">Reserva Hoy</h2>
+                <p>Atención privada y personalizada</p>
+                <button class="btn" onclick="abrirModal()">Abrir Reservas</button>
+            </section>
+            <footer>
+                <p>&copy; 2026 Exclusively For You │ Centro de Masajes.</p>
+                <p>WhatsApp: +593 98 490 4486</p>
+            </footer>
+            <section style="padding: 80px 10%; background: #fff; text-align: center;">
+                <h2 style="color: #ff2f92; font-size: 40px;">Ubicación</h2>
+                <p>Encuentranos facilmente en Google Maps</p>
+                <iframe src="https://maps.app.goo.gl/qPFMejSdf7Z7yKYG7" width="100%" height="400" style="border: 0; border-radius: 20px; margin-top: 20px;" allowfullscreen="" loading="lazy"></iframe>
+            </section>
+            <a class="whatsapp" href="https://wa.me/593984904486?text" target="_blank">WhatsApp</a>
+            <div class="modal" id="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="cerrarModal()">&times;</span>
+                    <h2>Reserva tu Cita</h2>
+                    <p>Te conectaremos directo a WhatsApp</p>
+                    <button class="btn" onclick="window.open('https://wa.me/593984904486?text', '_blank')">Reservar Ahora</button>
+                </div>
+            </div>
+            <script>
+                function abrirModal(){
+                    document.getElementById('modal').style.display = 'flex';
+                }
+                function cerrarModal(){
+                    document.getElementById('modal').style.display = 'none';
+                }
+            </script>
+    </body>
+</html>
